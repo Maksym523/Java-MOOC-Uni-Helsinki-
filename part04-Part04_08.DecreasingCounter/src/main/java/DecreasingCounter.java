@@ -13,8 +13,16 @@ public class DecreasingCounter {
     }
 
     public void decrement() {
+        if (value > 0) {
+            value--;
+        }
+        printValue();
         // write the method implementation here
         // the aim is to decrement the value of the counter by one
+    }
+    
+    public void reset() {
+        value = 0;
     }
 
     // the other methods go here

@@ -6,6 +6,10 @@ public class Main {
         // You can use it to test your Door class. Try the following:
 
 //        Door alexander = new Door();
+            Door alexander = new Door();
+            
+            alexander.knock();
+            alexander.knock();
 //
 //        alexander.knock();
 //        alexander.knock();
