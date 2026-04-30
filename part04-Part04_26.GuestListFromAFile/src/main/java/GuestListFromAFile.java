@@ -1,4 +1,4 @@
-
+import java.io.IOException;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -6,15 +6,22 @@ import java.util.Scanner;
 public class GuestListFromAFile {
 
     public static void main(String[] args) {
+        ArrayList<String> list = new ArrayList<>();
         Scanner scanner = new Scanner(System.in);
 
         System.out.println("Name of the file:");
         String file = scanner.nextLine();
-
-        ArrayList<String> list = new ArrayList<>();
         // implement reading the file here.
-        System.out.println("");
-
+        
+        try (Scanner filescanner = new Scanner(Paths.get(file))) {
+                while(filescanner.hasNextLine()) {
+                    String row = filescanner.nextLine();
+                    list.add(row);
+                }
+        } catch (IOException ex) {
+            System.out.println("Error " + ex);
+        }       
+       
         System.out.println("Enter names, an empty line quits.");
         while (true) {
             String name = scanner.nextLine();
@@ -28,7 +35,6 @@ public class GuestListFromAFile {
                 System.out.println("The name is not on the list.");
             }
         }
-
-        System.out.println("Thank you!");
+            System.out.println("Thank you!");
     }
 }

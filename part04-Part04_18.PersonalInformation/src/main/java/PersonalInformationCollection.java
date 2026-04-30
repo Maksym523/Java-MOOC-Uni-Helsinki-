@@ -9,6 +9,28 @@ public class PersonalInformationCollection {
 
         ArrayList<PersonalInformation> infoCollection = new ArrayList<>();
         Scanner scanner = new Scanner(System.in);
-
+        
+        String firstName = "";
+        String lastName = "";
+        String identificationNumber = "";
+        
+        while(true) {
+            System.out.println("FirstName:");
+            firstName = scanner.nextLine();
+            if (firstName.equals("")) {
+                break;
+            }
+            System.out.println("Last name:");
+            lastName = scanner.nextLine();
+            
+            System.out.println("Identification number:");
+            identificationNumber = scanner.nextLine();
+            
+            infoCollection.add(new PersonalInformation(firstName, lastName, identificationNumber));  
+        }
+        
+        for (PersonalInformation person: infoCollection) {
+            System.out.println(person.getFirstName() + " " + person.getLastName());
+        }
     }
 }

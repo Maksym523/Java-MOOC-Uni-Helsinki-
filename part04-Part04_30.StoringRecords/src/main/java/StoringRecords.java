@@ -1,4 +1,4 @@
-
+import java.io.IOException;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -22,9 +22,21 @@ public class StoringRecords {
 
     public static ArrayList<Person> readRecordsFromFile(String file) {
         ArrayList<Person> persons = new ArrayList<>();
-
+        
         // Write here the code for reading from file
         // and printing the read records
+        try (Scanner fileReader = new Scanner(Paths.get(file))) {
+            while (fileReader.hasNextLine()) {
+                String row = fileReader.nextLine();
+                String[] parts = row.split(",");
+                String name = parts[0];
+                int age = Integer.valueOf(parts[1]);
+                
+                persons.add(new Person(name, age));
+            }
+        } catch (IOException ex) {
+            System.out.println("Error: " + ex);
+        }
         return persons;
 
     }

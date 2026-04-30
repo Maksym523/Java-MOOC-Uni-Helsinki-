@@ -2,9 +2,41 @@
 import java.util.Scanner;
 
 public class MainProgram {
-
     public static void main(String[] args) {
+        
         Scanner scanner = new Scanner(System.in);
+        //Statistics statistics = new Statistics();
+        
+        Statistics sumOfAllNumbers = new Statistics();
+        Statistics sumOfEvenNumbers = new Statistics();
+        Statistics sumOfOddNumbers  = new Statistics();
+        
+        System.out.println("Enter numbers:");
+        
+        while(true)  {      
+            int input = scanner.nextInt();
+            
+            if (input == -1) {
+                break;
+            } else if (input % 2 == 0) {
+                sumOfEvenNumbers.addNumber(input);
+            } else if (input % 2 != 0) {
+                sumOfOddNumbers.addNumber(input);
+            }
+            
+            //statistics.addNumber(input);
+            sumOfAllNumbers.addNumber(input);
+        }
+        System.out.println("Sum: " + sumOfAllNumbers.sum());
+        System.out.println("Sum of even numbers: " + sumOfEvenNumbers.sum());
+        System.out.println("Sum of odd numbers: " + sumOfOddNumbers.sum());
+        //statistics.addNumber(3);
+        //statistics.addNumber(5);
+        //statistics.addNumber(1);
+        //statistics.addNumber(2);
+        //System.out.println("Count: " + statistics.getCount());
+        //System.out.println("Sum: " + statistics.sum());
+        System.out.println("Average: " + sumOfAllNumbers.average());
         // you can write test code here
         // however, remove all unnecessary code when doing the final parts of the exercise
 
