@@ -6,6 +6,14 @@ public class NullPointerExceptionProgram {
     public static void main(String[] args) {
         // Implement a program, or modify a program so, that it causes 
         // the NullPointerException -error
+        Something test1 = new Something(10);     
+        System.out.println(test1);
+        
+        Something test2 = test1;
+        System.out.println(test2);
+        test2 = null;
+        System.out.println(test2);
+        test2.increaseBy(15);
 
         ArrayList<String> lines = new ArrayList<>();
         lines.add("Never has a man influenced physics so profoundly as Niels Bohr in the early 1900's");
